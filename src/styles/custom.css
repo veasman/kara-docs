@@ -1,0 +1,266 @@
+/* kara-docs — custom theme
+ *
+ * Dark-first futuristic palette:
+ *   - base: deep slate / obsidian
+ *   - primary accent: cyan-teal (kara's accent color from the default theme)
+ *   - secondary accent: violet (complement, used for hover & highlights)
+ *
+ * Starlight exposes its palette as CSS custom properties; override them
+ * here. Everything else uses semantic vars so switching palette values
+ * ripples through cards, pills, links, borders, etc.
+ */
+
+:root {
+	/* kara's brand accents */
+	--kara-cyan: #6bacac;
+	--kara-cyan-bright: #8fd3d3;
+	--kara-cyan-soft: #458588;
+	--kara-violet: #a78bfa;
+	--kara-violet-bright: #c4b5fd;
+	--kara-pink: #f472b6;
+
+	/* typography */
+	--sl-font: 'Inter', system-ui, sans-serif;
+	--sl-font-system-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Dark theme (default) */
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #0e2a2c;
+	--sl-color-accent: var(--kara-cyan);
+	--sl-color-accent-high: var(--kara-cyan-bright);
+
+	--sl-color-white: #f5f7fa;
+	--sl-color-gray-1: #e6e9ef;
+	--sl-color-gray-2: #c8ccd5;
+	--sl-color-gray-3: #8d95a5;
+	--sl-color-gray-4: #545c6b;
+	--sl-color-gray-5: #353c48;
+	--sl-color-gray-6: #1e2430;
+	--sl-color-black: #0a0d14;
+
+	--sl-color-bg: #080b11;
+	--sl-color-bg-nav: rgba(11, 14, 22, 0.82);
+	--sl-color-bg-sidebar: #0b0e15;
+	--sl-color-bg-inline-code: rgba(107, 172, 172, 0.12);
+
+	--sl-color-hairline: rgba(255, 255, 255, 0.06);
+	--sl-color-hairline-light: rgba(255, 255, 255, 0.03);
+	--sl-color-hairline-shade: rgba(255, 255, 255, 0.08);
+
+	--sl-color-text: #d7dce6;
+	--sl-color-text-accent: var(--kara-cyan-bright);
+	--sl-color-text-invert: var(--sl-color-black);
+}
+
+/* Light theme — kept usable, but the docs look best in dark */
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e5f2f2;
+	--sl-color-accent: var(--kara-cyan-soft);
+	--sl-color-accent-high: #275a5a;
+
+	--sl-color-bg: #fafbfd;
+	--sl-color-bg-nav: rgba(255, 255, 255, 0.86);
+	--sl-color-bg-sidebar: #f2f4f7;
+	--sl-color-text: #1a202c;
+	--sl-color-text-accent: #275a5a;
+}
+
+/* ── Global polish ────────────────────────────────────────────────── */
+
+html {
+	font-feature-settings: 'ss01', 'cv11';
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	background:
+		radial-gradient(1200px 700px at 90% -10%, rgba(107, 172, 172, 0.09), transparent 70%),
+		radial-gradient(900px 600px at -5% 20%, rgba(167, 139, 250, 0.07), transparent 70%),
+		var(--sl-color-bg);
+}
+
+/* tighter, more modern headings */
+h1, h2, h3 {
+	letter-spacing: -0.02em;
+	font-weight: 700;
+}
+
+h1 {
+	background: linear-gradient(120deg, var(--sl-color-white) 0%, var(--kara-cyan-bright) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Code blocks — denser, more distinct */
+.expressive-code {
+	--ec-brdRad: 8px;
+	--ec-brdCol: rgba(107, 172, 172, 0.18);
+}
+.expressive-code pre {
+	font-size: 0.88rem;
+	line-height: 1.55;
+}
+
+/* Inline code — accent tint */
+:not(pre) > code {
+	padding: 0.15em 0.4em;
+	border-radius: 4px;
+	background: var(--sl-color-bg-inline-code);
+	color: var(--sl-color-text-accent);
+	font-weight: 500;
+}
+
+/* Links */
+a {
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+a:hover {
+	color: var(--kara-violet-bright);
+}
+
+/* Sidebar pill for current item */
+.sidebar-content a[aria-current='page'] {
+	background: linear-gradient(90deg, rgba(107, 172, 172, 0.14), rgba(167, 139, 250, 0.06));
+	color: var(--kara-cyan-bright);
+	border-left: 2px solid var(--kara-cyan);
+	padding-left: calc(0.75rem - 2px);
+}
+
+/* ── Hero (landing page) ──────────────────────────────────────────── */
+
+.hero {
+	padding-block: 3rem 1rem;
+}
+.hero h1 {
+	font-size: clamp(2.5rem, 6vw, 4.5rem) !important;
+	line-height: 1.05;
+	font-weight: 800;
+	background: linear-gradient(
+		120deg,
+		#e7ecf2 0%,
+		var(--kara-cyan-bright) 45%,
+		var(--kara-violet-bright) 100%
+	);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	margin-bottom: 1.25rem;
+}
+.hero .tagline {
+	font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+	color: var(--sl-color-gray-2);
+	max-width: 44rem;
+	line-height: 1.5;
+}
+.hero .actions a.primary {
+	background: linear-gradient(120deg, var(--kara-cyan), var(--kara-cyan-soft));
+	border: 1px solid var(--kara-cyan);
+	color: #04161a;
+	font-weight: 700;
+	box-shadow: 0 0 30px rgba(107, 172, 172, 0.25);
+}
+.hero .actions a.primary:hover {
+	background: linear-gradient(120deg, var(--kara-cyan-bright), var(--kara-cyan));
+	color: #04161a;
+	box-shadow: 0 0 40px rgba(107, 172, 172, 0.4);
+}
+.hero .actions a.minimal {
+	border: 1px solid var(--sl-color-hairline-shade);
+	background: rgba(255, 255, 255, 0.02);
+	color: var(--sl-color-white);
+}
+.hero .actions a.minimal:hover {
+	border-color: var(--kara-violet);
+	color: var(--kara-violet-bright);
+	background: rgba(167, 139, 250, 0.06);
+}
+
+/* ── Feature cards ────────────────────────────────────────────────── */
+
+.kara-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 1rem;
+	margin-block: 2rem;
+}
+.kara-grid .card {
+	background: linear-gradient(
+		160deg,
+		rgba(107, 172, 172, 0.04) 0%,
+		rgba(10, 13, 20, 0.3) 100%
+	);
+	border: 1px solid var(--sl-color-hairline-shade);
+	border-radius: 10px;
+	padding: 1.25rem 1.1rem;
+	transition: border-color 180ms ease, transform 180ms ease;
+}
+.kara-grid .card:hover {
+	border-color: var(--kara-cyan);
+	transform: translateY(-2px);
+}
+.kara-grid .card .icon {
+	font-size: 1.5rem;
+	color: var(--kara-cyan-bright);
+	margin-bottom: 0.5rem;
+}
+.kara-grid .card h3 {
+	margin: 0 0 0.35rem;
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.kara-grid .card p {
+	margin: 0;
+	font-size: 0.88rem;
+	line-height: 1.5;
+	color: var(--sl-color-gray-2);
+}
+
+/* ── Scanline/grid background accent on landing ───────────────────── */
+
+.kara-scanline {
+	position: relative;
+	overflow: hidden;
+	border-radius: 12px;
+	border: 1px solid var(--sl-color-hairline-shade);
+	padding: 1.5rem;
+	background: linear-gradient(160deg, rgba(107, 172, 172, 0.06), rgba(167, 139, 250, 0.03));
+}
+.kara-scanline::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(107, 172, 172, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(107, 172, 172, 0.04) 1px, transparent 1px);
+	background-size: 24px 24px;
+	pointer-events: none;
+	mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8), transparent 80%);
+}
+.kara-scanline > * {
+	position: relative;
+}
+
+/* ── Typography tweaks inside content ─────────────────────────────── */
+
+.sl-markdown-content table {
+	border-collapse: collapse;
+	font-size: 0.92rem;
+}
+.sl-markdown-content table th,
+.sl-markdown-content table td {
+	border-color: var(--sl-color-hairline-shade);
+	padding: 0.55rem 0.75rem;
+}
+.sl-markdown-content table thead {
+	background: rgba(107, 172, 172, 0.05);
+}
+.sl-markdown-content blockquote {
+	border-left: 3px solid var(--kara-cyan);
+	background: rgba(107, 172, 172, 0.05);
+	padding: 0.75rem 1rem;
+	border-radius: 0 6px 6px 0;
+}

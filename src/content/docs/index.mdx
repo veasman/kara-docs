@@ -1,0 +1,117 @@
+---
+title: kara
+description: A Wayland desktop environment in Rust. Tiling compositor, status bar, theming daemon, and first-party tools — shipped as one monorepo.
+template: splash
+hero:
+  tagline: A Wayland desktop environment in Rust. Compositor, bar, launcher, notifications, screenshots, lock, terminal, theming daemon — all first-party. No XWayland. No bloat.
+  actions:
+    - text: Install
+      link: /kara-docs/install/aur/
+      icon: right-arrow
+      variant: primary
+    - text: Browse docs
+      link: /kara-docs/introduction/what-is-kara/
+      icon: open-book
+      variant: minimal
+---
+
+import { Tabs, TabItem, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="kara-grid">
+	<div class="card">
+		<div class="icon">◈</div>
+		<h3>Pure Wayland</h3>
+		<p>Built on smithay. No XWayland fallback, no X11 glue. Tiling layouts, per-output workspaces, scratchpad overlays, session-lock protocol.</p>
+	</div>
+	<div class="card">
+		<div class="icon">◉</div>
+		<h3>Live theme reload</h3>
+		<p>One command switches the palette across the compositor, bar, terminal, editor, and GTK apps. No restarts.</p>
+	</div>
+	<div class="card">
+		<div class="icon">◐</div>
+		<h3>First-party tools</h3>
+		<p>Launcher, notifications, screenshots, screen lock, terminal — every surface ships from the same monorepo and speaks the same IPC.</p>
+	</div>
+	<div class="card">
+		<div class="icon">◎</div>
+		<h3>Config you can read</h3>
+		<p>Block-based <code>kara-gate.conf</code> with <code>$variables</code>, <code>include</code>, and <code>{'{1-9}'}</code> range expansion. Heavily commented example.</p>
+	</div>
+</div>
+
+## Install
+
+<Tabs>
+	<TabItem label="Arch / Artix (AUR)">
+
+```sh
+yay -S kara-desktop-git
+# or
+paru -S kara-desktop-git
+```
+
+Pulls in `foot`, `wpctl`, `playerctl`, `yazi`, `xdg-desktop-portal-gtk`, `xdg-desktop-portal-termfilechooser-hunkyburrito-git`, `gstreamer` and its codec plugins, `pam`, `dbus`, and everything else kara expects at runtime.
+
+	</TabItem>
+	<TabItem label="From source">
+
+```sh
+git clone https://github.com/veasman/kara.git
+cd kara
+make
+sudo make PREFIX=/usr install
+```
+
+See [the from-source guide](/kara-docs/install/from-source/) for the full dependency list and session setup.
+
+	</TabItem>
+</Tabs>
+
+## What's in the box
+
+<CardGrid>
+	<LinkCard title="kara-gate" description="Tiling Wayland compositor — workspaces, scratchpads, multi-monitor." href="/kara-docs/tools/kara-gate/" />
+	<LinkCard title="kara-sight" description="Status bar with modules, groups, pills. Lives inside the compositor." href="/kara-docs/tools/kara-sight/" />
+	<LinkCard title="kara-beautify" description="Appearance daemon — swaps palette, wallpaper, cursor, fonts everywhere." href="/kara-docs/tools/kara-beautify/" />
+	<LinkCard title="kara-summon" description="App launcher and theme picker." href="/kara-docs/tools/kara-summon/" />
+	<LinkCard title="kara-whisper" description="Freedesktop notification daemon — urgency-aware, click-to-dismiss." href="/kara-docs/tools/kara-whisper/" />
+	<LinkCard title="kara-glimpse" description="Screenshots — interactive regions, window hover, quick-capture flag." href="/kara-docs/tools/kara-glimpse/" />
+	<LinkCard title="kara-veil" description="Screen lock via ext-session-lock-v1 with PAM auth." href="/kara-docs/tools/kara-veil/" />
+	<LinkCard title="kara-toe" description="Terminal. A fork of foot with extended live-reload coverage." href="/kara-docs/tools/kara-toe/" />
+</CardGrid>
+
+## Opinionated defaults, readable config
+
+<div class="kara-scanline">
+
+```conf
+$terminal = kara-toe-client
+
+general {
+    font "FiraCode Nerd Font"
+    border_px 2
+    gap_px 8
+    default_mfact 0.5
+}
+
+binds {
+    "mod+Return"     spawn "terminal"
+    "mod+d"          exec  "kara-summon"
+    "mod+q"          kill_client
+    "mod+{1-9}"      view_ws {1-9}
+    "mod+Shift+{1-9}" send_ws {1-9}
+    "mod+Shift+r"    reload
+}
+```
+
+</div>
+
+## Next steps
+
+<CardGrid>
+	<LinkCard title="Install kara" description="AUR one-liner, source build, first launch." href="/kara-docs/install/aur/" />
+	<LinkCard title="The quick tour" description="The default keybinds and how the session works." href="/kara-docs/tour/keybinds/" />
+	<LinkCard title="Configuration reference" description="Every block, every key, every option." href="/kara-docs/configuration/overview/" />
+	<LinkCard title="Theming" description="Build your own palette from scratch and broadcast it to every app." href="/kara-docs/theming/tutorial/" />
+</CardGrid>
